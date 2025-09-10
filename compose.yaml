@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: alchemy
+      POSTGRES_PASSWORD: TestUser123
+      POSTGRES_DB: alchemydb
+    ports:
+      - "5432:5432"

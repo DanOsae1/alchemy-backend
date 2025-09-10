@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.osaebros.alchemyBackend.grpc";
+option java_outer_classname = "MicroControllerProto";
+
+service MicroControllerService {
+  rpc dispenseOrder(DispenseRequest) returns (DispenseResponse);
+}
+
+message DispenseRequest {
+  string orderId = 1;
+  map<string, int64> items = 2; // Ingredient name to quantity mapping
+}
+
+message DispenseResponse {
+  string orderId = 1;
+  string status = 2; // e.g., "success", "failure"
+  string message = 3; // Additional information about the order processing
+}

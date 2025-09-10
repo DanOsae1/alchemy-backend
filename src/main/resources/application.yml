@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: alchemy-backend
+  docker:
+    compose:
+      stop:
+        command: DOWN
+        arguments: --remove-orphans
+        enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/alchemydb
+    username: alchemy
+    password: TestUser123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+stripe:
+    api:
+      key: ${STRIPE_API_KEY}
+#        webhook:
+#        secret: whsec
+grpc:
+  server:
+    port: 9090
